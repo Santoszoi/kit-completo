@@ -1,0 +1,18 @@
+
+> kit-completo@1.0.0 test
+> node --experimental-strip-types --test tests/*.test.mjs
+
+✔ reserved labels and whole kits limit availability (1.419504ms)
+✔ nine kits fit without consuming existing reservations (0.242271ms)
+✔ repeated allocations use remaining free stock (0.43616ms)
+✔ failed reservation cannot change input (0.454076ms)
+✔ bad source quantities are rejected (0.260088ms)
+✔ quantity boundaries and malformed input (0.250804ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 199.057569

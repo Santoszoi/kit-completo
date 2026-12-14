@@ -1,0 +1,6 @@
+# Cinco dias para estudar e apresentar
+1. **Problema (30 min).** Abra DEMO.html. Anote os saldos livres de estojo, etiqueta e ficha. Calcule o máximo de kits para cada peça. Explique por que faltar material para três kits não significa faltar só três etiquetas.
+2. **TypeScript (45 min).** Leia plan e reserve em src/stock.ts. Execute npm test. Crie um caso com 20 etiquetas livres: dez kits deveriam usar o saldo exato. Compare com o caso de 19 livres.
+3. **Estado em React (45 min).** Siga stock, raw e short em src/main.tsx. Ative o filtro e troque de 12 para 9. Explique por que uma lista filtrada vazia pode significar sucesso. Experimente prever a capacidade após reservar quatro kits.
+4. **Teste no navegador (60 min).** Reconstrua DEMO.html conforme o README. Rode tests/browser.py. Repita o fluxo usando Tab, Espaço e Enter. Compare a tela de 390 px com a captura e registre o que ainda precisa testar em um aparelho real.
+5. **Entrevista (30 min).** Faça uma fala de 90 segundos: mostre as 29 etiquetas, as dez reservadas e as cinco que faltam; reduza o pedido, reserve e mostre o saldo. Responda: o que aconteceria se duas pessoas tentassem reservar as mesmas peças? Distinga a regra local da transação necessária em produção.

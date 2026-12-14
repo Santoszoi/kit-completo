@@ -1,0 +1,33 @@
+"""Run from the project directory after building DEMO.html."""
+from pathlib import Path
+import os
+from playwright.sync_api import sync_playwright, expect
+with sync_playwright() as p:
+    browser=p.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH'))
+    page=browser.new_page(viewport={'width':1200,'height':920})
+    page.goto(Path('DEMO.html').resolve().as_uri())
+    qty=page.get_by_label('Kits solicitados')
+    reserve=page.get_by_role('button',name='Simular reserva')
+    expect(page.get_by_text('Faltam 5')).to_be_visible()
+    expect(reserve).to_be_disabled()
+    page.screenshot(path='media/estoque.png',full_page=True)
+    check=page.get_by_role('checkbox')
+    check.focus();page.keyboard.press('Space')
+    expect(page.locator('article')).to_have_count(1)
+    expect(page.locator('article')).to_contain_text('Etiqueta de identificação')
+    qty.fill('9')
+    expect(page.get_by_text('Nenhum item em falta para este lote.')).to_be_visible()
+    qty.press('Tab');expect(reserve).to_be_focused();page.keyboard.press('Enter')
+    expect(page.get_by_text('Reserva simulada:',exact=False)).to_be_visible()
+    expect(page.get_by_text('0 kits completos disponíveis')).to_be_visible()
+    expect(reserve).to_be_disabled()
+    qty.fill('');expect(qty).to_have_attribute('aria-invalid','true');expect(page.locator('article')).to_have_count(0)
+    page.get_by_role('button',name='Reiniciar exemplo').click()
+    expect(qty).to_be_focused();expect(qty).to_have_value('12')
+    expect(page.locator('article')).to_have_count(3)
+    page.set_viewport_size({'width':390,'height':844})
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    page.screenshot(path='media/mobile.png',full_page=True)
+    print('PASS: shortage, blocked order, keyboard filtering, eligible order, keyboard reservation, remaining capacity, invalid input, reset focus, mobile width.')
+    print('Chromium:',browser.version)
+    browser.close()
